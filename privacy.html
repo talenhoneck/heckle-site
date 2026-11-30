@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heckle privacy</title>
+<meta name="description" content="Every network connection Heckle makes, what it sends, when, and how to turn it off.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/heckle-icon.png" alt="Heckle icon" width="32" height="32"><span>Heckle</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#features">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="help.html">Help</a>
+      <a class="btn" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap prose">
+    <h1>Privacy</h1>
+    <p>Heckle never sends your time entries, notes or clients anywhere except to Harvest, and only when you ask it to. It has no analytics, no crash reports and no account of its own. Your timecards stay on your PC.</p>
+    <p>This is every way Heckle can reach the internet. If a connection is not on this list, Heckle does not make it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Every connection</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Connection</th><th>What is sent</th><th>When</th><th>How to turn it off</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Connection"><strong>Your calendar link.</strong> Heckle reads your calendar so it can suggest what you worked on. It goes to the link you pasted. The link must be https. If the calendar server sends Heckle to another https address, Heckle follows it, up to 5 times.</td>
+            <td data-label="What is sent">A plain request for the calendar file, with the name "Heckle time tracker". No account, no key, nothing about your time.</td>
+            <td data-label="When">When you add a link, when you clock in, about twice an hour while you are clocked in, and a few minutes before the reminder. Only while you have a link.</td>
+            <td data-label="How to turn it off">Remove the calendar link in Heckle's calendar list. With no links, nothing is sent.</td>
+          </tr>
+          <tr>
+            <td data-label="Connection"><strong>Harvest</strong> (api.harvestapp.com). Heckle sends your time to Harvest and reads your Harvest projects and tasks.</td>
+            <td data-label="What is sent">Your Harvest account id and token, so Harvest knows it is you. When you send time, the entries you chose: project, task, date, hours and notes. When you edit or delete a sent entry, that change.</td>
+            <td data-label="When">Only when you set up Harvest, or when you ask Heckle to load projects, review, send, change or delete.</td>
+            <td data-label="How to turn it off">Do not set up Harvest. Without an account id and token, Heckle sends nothing to Harvest.</td>
+          </tr>
+          <tr>
+            <td data-label="Connection"><strong>License check</strong> with Polar (api.polar.sh), the company that handles payment.</td>
+            <td data-label="What is sent">The paid license key, this PC's name as a label, Heckle's organization id, and the activation id when checking or releasing this PC. Nothing about your time or your files.</td>
+            <td data-label="When">Only for a paid key: when you enter it, when you remove it, and at most once a day while it is in use. The free trial and free keys are checked on your PC and never contact anyone.</td>
+            <td data-label="How to turn it off">Do not enter a paid key. Removing the key in the License window releases this PC and stops the checks.</td>
+          </tr>
+          <tr>
+            <td data-label="Connection"><strong>Update check</strong> with GitHub (api.github.com for the list of releases, objects.githubusercontent.com for the download), on Heckle's public releases page.</td>
+            <td data-label="What is sent">A request for the list of releases. If there is a newer version, a download. Heckle sends no personal information and no list of what you use.</td>
+            <td data-label="When">About two minutes after Heckle starts, then once a day. Only in an installed copy of Heckle. A copy run from a folder never checks.</td>
+            <td data-label="How to turn it off">You can choose Later or Skip on an offer. There is no setting to stop the check itself yet.</td>
+          </tr>
+          <tr>
+            <td data-label="Connection"><strong>Pages in your own browser</strong>, such as the Harvest token page, the Outlook calendar sharing page, or the Buy a license page.</td>
+            <td data-label="What is sent">Nothing from Heckle. Your browser makes the request, the same as if you had typed the address.</td>
+            <td data-label="When">Only when you click a link or button that says it opens a page.</td>
+            <td data-label="How to turn it off">Do not click those links.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>Where your files are kept</h2>
+    <p>Your timecards, notes, settings and the trial start date are stored on your PC only, in <code>%LocalAppData%\Heckle</code>. Heckle itself is installed in <code>%LocalAppData%\HeckleApp</code>. Exporting opens a folder in File Explorer. That does not use the network.</p>
+    <h2>What uninstall keeps</h2>
+    <p>Uninstalling Heckle removes the app and keeps your data folder, <code>%LocalAppData%\Heckle</code>. Delete that folder yourself if you want your timecards gone.</p>
+    <h2>How your Harvest token is stored</h2>
+    <p>Heckle keeps the token on your PC. Windows encrypts it for your account only.</p>
+    <h2>What Heckle does not do</h2>
+    <ul>
+      <li>No analytics.</li>
+      <li>No crash reports sent anywhere.</li>
+      <li>No account.</li>
+      <li>No screen capture, no keystroke recording, no tracking of apps or websites.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="release-notes.html">Release notes</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a></li>
+    </ul>
+    <p>&copy; 2026 Talen Honeck</p>
+  </div>
+</footer>
+</body>
+</html>

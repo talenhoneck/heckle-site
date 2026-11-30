@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heckle help</title>
+<meta name="description" content="Answers for setting up Heckle, connecting Outlook and Harvest, finding your timecards, updating, uninstalling and license keys.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/heckle-icon.png" alt="Heckle icon" width="32" height="32"><span>Heckle</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#features">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="help.html">Help</a>
+      <a class="btn" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap prose">
+    <h1>Help</h1>
+    <ul class="toc">
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#popup">The popup</a></li>
+      <li><a href="#calendars">Calendars</a></li>
+      <li><a href="#harvest">Harvest</a></li>
+      <li><a href="#timecards">Timecards and export</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#uninstall">Uninstall and a new PC</a></li>
+      <li><a href="#license">License keys</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <h2 id="getting-started">Getting started</h2>
+    <h3>How do I install it?</h3>
+    <p>Download the installer from the <a href="download.html">download page</a> and open it. Windows may warn you first. That page shows what to click. Heckle installs for your account and needs no admin rights.</p>
+    <h3>What does setup ask?</h3>
+    <p>The agreement, a license key or the free trial, your work hours, your clients, Harvest, and calendars. Harvest and calendars are optional. You can change every answer later.</p>
+    <h3>Where is Heckle after I install it?</h3>
+    <p>In the tray, near the clock. If you do not see it, click the arrow in the tray to show hidden icons.</p>
+
+    <h2 id="popup">The popup</h2>
+    <h3>When does it ask?</h3>
+    <p>By default every half hour while you are clocked in. The interval can be changed.</p>
+    <h3>I missed a popup. What now?</h3>
+    <p>Open the week timeline. Heckle shows the gaps, and you can fill them in there. You can also drag an entry to move it or stretch it.</p>
+
+    <h2 id="calendars">Calendars</h2>
+    <h3>How do I connect my Outlook calendar?</h3>
+    <ol>
+      <li>Open the Outlook calendar sharing page from Heckle's calendar page. For a work or school account that is <a href="https://outlook.office.com/calendar/options/calendar/SharedCalendars">outlook.office.com</a>. For an Outlook.com account it is <a href="https://outlook.live.com/calendar/0/options/calendar/SharedCalendars">outlook.live.com</a>.</li>
+      <li>Under Publish a calendar, choose your calendar and "Can view all details", then Publish.</li>
+      <li>Copy the ICS link and paste it into Heckle. Use Test, then Save.</li>
+    </ol>
+    <p>Copy the link that ends in .ics, not the HTML link.</p>
+    <h3 id="no-publish">I do not see Publish a calendar</h3>
+    <p>Your company has turned publishing off. Only its IT can turn it on. Heckle works without it; you just pick the client and type the meeting yourself.</p>
+    <h3>Heckle says the link only shows when I am busy</h3>
+    <p>In Outlook choose "Can view all details", publish again, and paste the new link.</p>
+
+    <h2 id="harvest">Harvest</h2>
+    <h3>How do I connect Harvest?</h3>
+    <p>Heckle needs your Harvest account id and a personal access token to send your time.</p>
+    <ol>
+      <li>Open the <a href="https://id.getharvest.com/developers">Harvest developers page</a>, sign in, click Create new personal access token, and give it a name, for example Heckle.</li>
+      <li>Copy the Account ID and paste it into the Account id box in Heckle.</li>
+      <li>Copy Your token and paste it into the Token box. It is hidden.</li>
+    </ol>
+    <p>Then use Test to check it, and Save.</p>
+    <h3>Is my token safe?</h3>
+    <p>Heckle stores it on your PC. Windows encrypts it for your account only. See the <a href="privacy.html">privacy page</a>.</p>
+
+    <h2 id="timecards">Timecards and export</h2>
+    <h3>Where are my files?</h3>
+    <p>In <code>%LocalAppData%\Heckle</code>. Your timecards are in the <code>timecard</code> folder inside it, unless you pointed Heckle at another folder. They are plain CSV files.</p>
+    <h3>How do I get my time into Excel?</h3>
+    <p>Open a timecard CSV in Excel, or use Heckle's export to make an Excel sheet. After an export, Heckle opens the folder for you.</p>
+
+    <h2 id="updates">Updates</h2>
+    <p>Heckle checks for a new version and tells you when one is ready. It shows what changed. Nothing installs until you click Restart and update. You can choose Later or Skip.</p>
+
+    <h2 id="uninstall">Uninstall and a new PC</h2>
+    <h3>How do I uninstall?</h3>
+    <p>Open Settings, then Apps, then Installed apps, find Heckle, and choose Uninstall. The app is installed in <code>%LocalAppData%\HeckleApp</code>. Your data is in <code>%LocalAppData%\Heckle</code>, and uninstall keeps it.</p>
+    <h3>How do I move to a new PC?</h3>
+    <p>Install Heckle on the new PC, but do not start it yet. Copy your <code>timecard</code> folder and <code>config.json</code> from <code>%LocalAppData%\Heckle</code> on the old PC into the same place on the new one. Then start Heckle, connect Harvest again, and paste your calendar links again. They are stored encrypted for your Windows account, so they do not move.</p>
+
+    <h2 id="license">License keys</h2>
+    <h3>Do I need a key?</h3>
+    <p>Not during the beta. Heckle starts with a 14 day free trial. A free key from the maker starts with HECKLE-COMP-. Paste a key in the License window.</p>
+    <h3>What happens when the trial ends?</h3>
+    <p>Heckle keeps logging to your CSV timecards. Only the send to Harvest stops. See <a href="pricing.html">pricing</a>.</p>
+    <h3>Can I move a key to another PC?</h3>
+    <p>Remove it in the License window. That frees the PC, and you can enter the key on another one.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Email <a href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a>. Say what you did, what you expected, and what happened. Do not send your Harvest token or your calendar link.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="release-notes.html">Release notes</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a></li>
+    </ul>
+    <p>&copy; 2026 Talen Honeck</p>
+  </div>
+</footer>
+</body>
+</html>
