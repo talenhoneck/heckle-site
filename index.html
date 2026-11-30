@@ -1,137 +1,74 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heckle: a time tracker that asks, so you do not have to remember</title>
-<meta name="description" content="Heckle is a Windows tray time tracker. It asks what you worked on every half hour, fills in your meetings from Outlook, and sends your day to Harvest.">
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/heckle-icon.png" alt="Heckle icon" width="32" height="32"><span>Heckle</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="index.html#features">Features</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="help.html">Help</a>
-      <a class="btn" href="download.html">Download</a>
-    </nav>
-  </div>
-</header>
-<div class="band">Free during the beta.</div>
-<main>
-<section>
-  <div class="wrap hero">
-    <div>
-      <!-- Hero headline lives here only. Change it in this one place. -->
-      <h1>Your timesheet, filled in while you still remember.</h1>
-      <p class="lead">Heckle sits in your tray and asks what you worked on every half hour. Your meetings fill in from Outlook. At the end of the day you check it and send it to Harvest.</p>
-      <p><a class="btn big" href="https://github.com/talenhoneck/heckle-releases/releases/latest/download/HeckleApp-win-Setup.exe">Download for Windows</a></p>
-      <p class="note">Windows 10 and 11. No admin rights.</p>
-    </div>
-    <img class="shot" src="img/popup.png" alt="The Heckle popup asking what you were working on in the last half hour, with a time slot, a meeting offered from the calendar, boxes for client and type, a description box, and buttons Snooze 5m, Snooze 30m, Not working and Log it." width="524" height="480">
-  </div>
-</section>
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light dark"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><style>
+  :root {
+    --aw-font-sans: 'Geist Variable';
+    --aw-font-serif: 'Geist Variable';
+    --aw-font-heading: 'Bricolage Grotesque Variable';
 
-<section>
-  <div class="wrap">
-    <h2>The problem</h2>
-    <div class="grid3">
-      <div class="card"><h3>Hours vanish by Friday</h3><p>By the end of the week you cannot say what Tuesday afternoon was. The hours are gone, and so is the billing.</p></div>
-      <div class="card"><h3>Meetings never get logged</h3><p>You were in the meeting. You just never wrote it down, and nobody remembers to.</p></div>
-      <div class="card"><h3>A timesheet rebuilt from memory</h3><p>You sit down at the end of the week and guess. The guess is usually short.</p></div>
-    </div>
-  </div>
-</section>
+    /* Green from the Heckle icon (#1E9E4A). The darker one is for text and buttons, for contrast. */
+    --aw-color-primary: #17803d;
+    --aw-color-secondary: #126a32;
+    --aw-color-accent: #1e9e4a;
+    --aw-color-link: #17803d;
 
-<section id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <div class="step">
-      <div>
-        <span class="num">1</span>
-        <h3>It asks every half hour</h3>
-        <p>A small popup asks what you worked on. Pick a client, type a few words, press Enter. It takes a few seconds.</p>
-      </div>
-      <img class="shot" src="img/popup.png" alt="The Heckle popup with the calendar meeting accepted, so Contoso, Meeting and the description are already filled in and only Log it is left to press." width="524" height="480">
-    </div>
-    <div class="step">
-      <div>
-        <span class="num">2</span>
-        <h3>Your calendar fills in the meetings</h3>
-        <p>Heckle reads your Outlook calendar and puts your meetings on the week for you. You do not have to log them.</p>
-      </div>
-      <img class="shot" src="img/week-timeline.png" alt="The week timeline with answers from the popup and meetings from the calendar laid out across the days." width="1264" height="821">
-    </div>
-    <div class="step">
-      <div>
-        <span class="num">3</span>
-        <h3>You check it and send it to Harvest</h3>
-        <p>When you clock out, Heckle shows you the day. Fix anything that is off, then send it to Harvest. Nothing is sent until you say so.</p>
-      </div>
-      <img class="shot" src="img/clock-out-review.png" alt="The clock-out review listing the day's entries with hours per project and a Send to Harvest button." width="624" height="641">
-    </div>
-  </div>
-</section>
+    --aw-color-text-heading: #0f1411;
+    --aw-color-text-default: #1d2420;
+    --aw-color-text-muted: #59625c;
+    --aw-color-bg-page: #fafaf8;
+    --aw-color-bg-page-dark: #0d110e;
 
-<section id="features">
-  <div class="wrap">
-    <h2>What it does</h2>
-    <div class="grid6">
-      <div class="card"><h3>Popups that know your calendar</h3><p>If you were in a meeting, the popup already suggests it.</p></div>
-      <div class="card"><h3>A week timeline you can drag</h3><p>See the whole week. Drag an entry to move it or stretch it.</p></div>
-      <div class="card"><h3>It finds the gaps</h3><p>Missed a popup? Heckle shows the empty stretches so you can fill them.</p></div>
-      <div class="card"><h3>The clock-out review</h3><p>One screen for the day, to check before anything is sent.</p></div>
-      <div class="card"><h3>Excel and CSV export</h3><p>Your time is saved in plain files. Open them in Excel, or export a sheet.</p></div>
-      <div class="card"><h3>Several calendars</h3><p>Add a work calendar and a personal one. Each gets its own client rule.</p></div>
-    </div>
-  </div>
-</section>
+    --h-surface: #ffffff;
+    --h-sunken: #f1f3f0;
+    --h-line: #e3e6e2;
+    --h-line-strong: #cfd4cf;
+    --h-accent-soft: #e8f5ec;
+    --h-btn-text: #ffffff;
+    --h-frame: #f3f3f3;
+    --h-frame-bar: #ebebeb;
+    --h-shadow: 0 1px 2px rgb(16 24 20 / 6%), 0 12px 32px -8px rgb(16 24 20 / 16%), 0 40px 80px -24px rgb(16 24 20 / 18%);
 
-<section>
-  <div class="wrap">
-    <div class="panel">
-      <h2>What it never does</h2>
-      <ul>
-        <li>It never captures your screen.</li>
-        <li>It never records keystrokes.</li>
-        <li>It never tracks which apps or websites you use.</li>
-        <li>It has no account. You do not sign up.</li>
-        <li>Your timecards stay on your PC.</li>
-      </ul>
-      <p><a href="privacy.html">Read the privacy page</a></p>
-    </div>
-  </div>
-</section>
+    ::selection {
+      background-color: #cdebd7;
+    }
+  }
 
-<section>
-  <div class="wrap">
-    <h2>Works with</h2>
-    <p><span class="badge">Harvest</span></p>
-  </div>
-</section>
+  .dark {
+    --aw-color-primary: #4cc977;
+    --aw-color-secondary: #6bd590;
+    --aw-color-accent: #3fbf6a;
+    --aw-color-link: #5fd187;
 
-<section>
-  <div class="wrap">
-    <h2>Try it on your next work day.</h2>
-    <p><a class="btn big" href="https://github.com/talenhoneck/heckle-releases/releases/latest/download/HeckleApp-win-Setup.exe">Download for Windows</a></p>
-  </div>
-</section>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <ul>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="terms.html">Terms</a></li>
-      <li><a href="release-notes.html">Release notes</a></li>
-      <li><a href="help.html">Help</a></li>
-      <li><a href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a></li>
-    </ul>
-    <p>&copy; 2026 Talen Honeck</p>
-  </div>
-</footer>
-<script src="zoom.js" defer></script>
-</body>
-</html>
+    --aw-color-text-heading: #f1f4f1;
+    --aw-color-text-default: #dde3de;
+    --aw-color-text-muted: #9aa49d;
+    --aw-color-bg-page: #0d110e;
+
+    --h-surface: #141915;
+    --h-sunken: #111612;
+    --h-line: #232a25;
+    --h-line-strong: #333c35;
+    --h-accent-soft: #15281b;
+    --h-btn-text: #06200f;
+    --h-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 16px 40px -8px rgb(0 0 0 / 55%), 0 40px 80px -24px rgb(0 0 0 / 50%);
+
+    ::selection {
+      background-color: #1f5133;
+      color: #ffffff;
+    }
+  }
+</style><script>(function(){const defaultTheme = "system";
+
+  // Applies the color theme before first paint. The reader's choice, if any,
+  // is kept in localStorage on their own machine. No cookies.
+  (function () {
+    var saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (e) {}
+    var theme;
+    if (defaultTheme && defaultTheme.endsWith(':only')) theme = defaultTheme.replace(':only', '');
+    else if (saved === 'dark' || saved === 'light') theme = saved;
+    else if (defaultTheme !== 'system') theme = defaultTheme;
+    else theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.classList[theme === 'dark' ? 'add' : 'remove']('dark');
+  })();
+})();</script><title>Heckle: a time tracker that asks, so you do not have to remember</title><meta name="description" content="Heckle is a Windows tray time tracker. It asks what you worked on every half hour, fills in your meetings from Outlook, and sends your day to your billing system."><meta name="robots" content="index,follow"><meta property="og:title" content="Heckle: a time tracker that asks, so you do not have to remember"><meta property="og:description" content="Heckle is a Windows tray time tracker. It asks what you worked on every half hour, fills in your meetings from Outlook, and sends your day to your billing system."><meta property="og:type" content="website"><meta property="og:url" content="https://heckle.onrender.com/"><link rel="stylesheet" href="/_astro/PageLayout.CeAON7R5.css"></head><body class="antialiased text-default bg-page min-h-screen flex flex-col font-sans"><script type="module">var e=class extends HTMLElement{connectedCallback(){this.querySelector(`[data-aw-toggle-color-scheme]`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,e?`dark`:`light`)}catch{}})}};customElements.get(`aw-theme-toggle`)||customElements.define(`aw-theme-toggle`,e);</script><aw-header data-astro-cid-nswrv7r3="true"><header class="sticky top-0 z-40 flex-none w-full" data-aw-sticky-header="true" id="header" data-astro-cid-nswrv7r3><div class="relative wrap py-3 lg:flex lg:items-center lg:justify-between" data-astro-cid-nswrv7r3><div class="flex items-center justify-between" data-astro-cid-nswrv7r3><a class="flex items-center" href="/index.html" aria-label="Heckle home" data-astro-cid-nswrv7r3><span class="flex items-center gap-2.5"><img src="/img/heckle-icon.png" alt="Heckle" width="30" height="30" class="h-[30px] w-[30px]"><span aria-hidden="true" class="font-heading text-[1.3rem] font-semibold tracking-tight text-heading">Heckle</span></span></a><div class="flex items-center lg:hidden" data-astro-cid-nswrv7r3><aw-theme-toggle data-astro-cid-4vhgjfnb="true"><button type="button" class="text-muted hover:text-heading hover:bg-sunken rounded-lg p-2 inline-flex items-center cursor-pointer" aria-label="Switch between dark and light mode" title="Switch between dark and light mode" data-aw-toggle-color-scheme data-astro-cid-4vhgjfnb><span class="relative block w-5 h-5" data-astro-cid-4vhgjfnb><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:-rotate-90 [html.dark_&amp;]:scale-0 [html.dark_&amp;]:opacity-0" data-astro-cid-4vhgjfnb="true" data-icon="tabler:moon"><symbol id="ai:tabler:moon"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></symbol><use href="#ai:tabler:moon"></use></svg><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full rotate-90 scale-0 opacity-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:rotate-0 [html.dark_&amp;]:scale-100 [html.dark_&amp;]:opacity-100" data-astro-cid-4vhgjfnb="true" data-icon="tabler:sun"><symbol id="ai:tabler:sun"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></symbol><use href="#ai:tabler:sun"></use></svg></span></button></aw-theme-toggle><button type="button" class="flex flex-col h-12 w-12 rounded justify-center items-center cursor-pointer group" aria-label="Toggle Menu" aria-expanded="false" data-aw-toggle-menu><span class="sr-only">Toggle Menu</span><span aria-hidden="true" class="h-0.5 w-6 my-1 rounded-full bg-black dark:bg-white transition ease transform duration-200 opacity-80 group-[.expanded]:rotate-45 group-[.expanded]:translate-y-2.5"></span><span aria-hidden="true" class="h-0.5 w-6 my-1 rounded-full bg-black dark:bg-white transition ease transform duration-200 opacity-80 group-[.expanded]:opacity-0"></span><span aria-hidden="true" class="h-0.5 w-6 my-1 rounded-full bg-black dark:bg-white transition ease transform duration-200 opacity-80 group-[.expanded]:-rotate-45 group-[.expanded]:-translate-y-2.5"></span></button></div></div><nav class="hidden lg:flex items-center w-full lg:w-auto overflow-y-auto lg:overflow-visible" aria-label="Main" data-astro-cid-nswrv7r3><ul class="flex flex-col lg:flex-row w-full lg:w-auto text-xl lg:text-[0.95rem] font-medium" data-astro-cid-nswrv7r3><li data-astro-cid-nswrv7r3><a class="text-muted hover:text-heading px-3 py-3 lg:py-2 flex items-center whitespace-nowrap" href="/index.html#how" data-astro-cid-nswrv7r3>How it works</a></li><li data-astro-cid-nswrv7r3><a class="text-muted hover:text-heading px-3 py-3 lg:py-2 flex items-center whitespace-nowrap" href="/pricing.html" data-astro-cid-nswrv7r3>Pricing</a></li><li data-astro-cid-nswrv7r3><a class="text-muted hover:text-heading px-3 py-3 lg:py-2 flex items-center whitespace-nowrap" href="/help.html" data-astro-cid-nswrv7r3>Help</a></li></ul><div class="hidden lg:flex items-center gap-1 ml-3" data-astro-cid-nswrv7r3><aw-theme-toggle data-astro-cid-4vhgjfnb="true"><button type="button" class="text-muted hover:text-heading hover:bg-sunken rounded-lg p-2 inline-flex items-center cursor-pointer" aria-label="Switch between dark and light mode" title="Switch between dark and light mode" data-aw-toggle-color-scheme data-astro-cid-4vhgjfnb><span class="relative block w-5 h-5" data-astro-cid-4vhgjfnb><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:-rotate-90 [html.dark_&amp;]:scale-0 [html.dark_&amp;]:opacity-0" data-astro-cid-4vhgjfnb="true" data-icon="tabler:moon"><use href="#ai:tabler:moon"></use></svg><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full rotate-90 scale-0 opacity-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:rotate-0 [html.dark_&amp;]:scale-100 [html.dark_&amp;]:opacity-100" data-astro-cid-4vhgjfnb="true" data-icon="tabler:sun"><use href="#ai:tabler:sun"></use></svg></span></button></aw-theme-toggle><a class="btn-primary ml-2 py-2 px-4 text-sm" href="/download.html" data-astro-cid-nswrv7r3="true">Download</a></div></nav><div class="hidden fixed lg:!hidden left-0 right-0 bottom-0 p-4 bg-page border-t border-line" data-aw-mobile-actions data-astro-cid-nswrv7r3><a class="btn-primary w-full py-3" href="/download.html" data-astro-cid-nswrv7r3="true">Download</a></div></div></header></aw-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`#header`),t=this.querySelector(`[data-aw-toggle-menu]`),n=this.querySelector(`#header nav`),r=this.querySelector(`[data-aw-mobile-actions]`),i=i=>{t?.classList.toggle(`expanded`,i),t?.setAttribute(`aria-expanded`,String(i)),document.body.classList.toggle(`overflow-hidden`,i),e?.classList.toggle(`h-screen`,i),e?.classList.toggle(`expanded`,i),e?.classList.toggle(`bg-page`,i),n?.classList.toggle(`hidden`,!i),r?.classList.toggle(`hidden`,!i)};if(t?.addEventListener(`click`,()=>i(!t.classList.contains(`expanded`))),n?.addEventListener(`click`,e=>{e.target.closest(`a`)&&i(!1)}),window.matchMedia(`(min-width: 1024px)`).addEventListener(`change`,()=>i(!1)),e?.hasAttribute(`data-aw-sticky-header`)){let t=()=>e.classList.toggle(`scroll`,window.scrollY>8);t(),document.addEventListener(`scroll`,t,{passive:!0})}}};customElements.get(`aw-header`)||customElements.define(`aw-header`,e);</script><main class="flex-1"><section class="relative overflow-hidden"><div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] [background:radial-gradient(60%_55%_at_78%_38%,var(--h-accent-soft),transparent_70%)]" aria-hidden="true"></div><div class="wrap grid grid-cols-1 items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-20 lg:pb-24"><div class="max-w-xl"><p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-default"><span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>Free during the beta</p><!-- The hero headline lives here only. Change it in this one place. --><h1 class="mt-6 text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-[3.4rem] lg:text-[3.9rem]">Your timesheet, filled in while you still remember.</h1><p class="mt-6 text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">Heckle sits in your tray and asks what you worked on every half hour. Your meetings fill in from Outlook. At the end of the day you check it and send it to your billing system.</p><div class="mt-8 flex flex-wrap items-center gap-3"><a class="btn-primary px-5 py-3 text-base" href="/download.html">Get the free trial key</a><a class="btn-tertiary hidden px-3 py-3 text-base sm:inline-flex" href="#how">How it works</a></div><p class="mt-4 text-sm text-muted">Windows 10 and 11. No admin rights.</p></div><div class="flex justify-center lg:justify-end"><figure class="win" style="width:min(526px,100%)"><div class="win-bar" aria-hidden="true"><span class="win-icon" style="background-image:url(/img/heckle-icon.png)"></span><span>Heckle</span><span class="win-controls"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"></path></svg></span><span><svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"></rect></svg></span><span><svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"></path></svg></span></span></div><button type="button" class="zoomable" data-zoom aria-label="Open the screenshot full size"><img class="shot" src="/img/popup.png" alt="The Heckle popup asking what you were working on in the last half hour, with a time slot, a meeting offered from the calendar, boxes for client and type, a description box, and buttons Snooze 5m, Snooze 30m, Not working and Log it." width="524" height="480" loading="eager" decoding="async"></button></figure></div></div></section><section class="border-t border-line"><div class="wrap grid grid-cols-1 gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"><div><p class="kicker">The problem</p><h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Friday is a bad time to remember Tuesday.</h2></div><ol class="divide-y divide-line border-y border-line"><li class="py-6 sm:flex sm:gap-6"><p class="text-lg font-semibold text-heading sm:w-64 sm:flex-none">Hours vanish by Friday.</p><p class="mt-1 text-lg text-muted sm:mt-0">By the end of the week you cannot say what Tuesday afternoon was.</p></li><li class="py-6 sm:flex sm:gap-6"><p class="text-lg font-semibold text-heading sm:w-64 sm:flex-none">Meetings never get logged.</p><p class="mt-1 text-lg text-muted sm:mt-0">You were in the meeting. You just never wrote it down.</p></li><li class="py-6 sm:flex sm:gap-6"><p class="text-lg font-semibold text-heading sm:w-64 sm:flex-none">The timesheet is rebuilt from memory.</p><p class="mt-1 text-lg text-muted sm:mt-0">You sit down at the end of the week and guess.</p></li></ol></div></section><section id="how" class="scroll-mt-16 bg-sunken border-y border-line"><div class="wrap py-16 md:py-24"><p class="kicker">How it works</p><h2 class="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Answer a popup. Check the day. Send it.</h2><ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8"><li class="border-t-2 border-heading pt-5"><p class="font-heading text-sm font-semibold tabular-nums text-primary">01</p><h3 class="mt-2 text-xl font-semibold tracking-tight">It asks every half hour</h3><p class="mt-2 text-muted leading-relaxed">A small popup asks what you worked on. Pick a client, type a few words, press Enter. If you were in a meeting, it already suggests it.</p></li><li class="border-t-2 border-heading pt-5"><p class="font-heading text-sm font-semibold tabular-nums text-primary">02</p><h3 class="mt-2 text-xl font-semibold tracking-tight">Your calendar fills in the meetings</h3><p class="mt-2 text-muted leading-relaxed">Heckle reads your Outlook calendar and puts your meetings on the week. You do not have to log them.</p></li><li class="border-t-2 border-heading pt-5"><p class="font-heading text-sm font-semibold tabular-nums text-primary">03</p><h3 class="mt-2 text-xl font-semibold tracking-tight">You check the day and send it</h3><p class="mt-2 text-muted leading-relaxed">When you clock out, Heckle shows you the day. Fix anything that is off, then send it to your billing system. Nothing is sent until you say so.</p></li></ol></div></section><section><div class="wrap pt-16 md:pt-24"><div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:items-end"><div><p class="kicker">The week</p><h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your answers and your meetings, on one timeline.</h2></div><div class="grid grid-cols-1 gap-5 sm:grid-cols-2 text-muted leading-relaxed"><p><strong class="text-heading font-semibold">Drag to fix.</strong> Drag an entry to move it or stretch it.</p><p><strong class="text-heading font-semibold">It finds the gaps.</strong> Missed a popup? The empty stretches are marked so you can fill them.</p><p><strong class="text-heading font-semibold">Several calendars.</strong> Add a work calendar and a personal one. Each gets its own client rule.</p><p><strong class="text-heading font-semibold">Billable per day.</strong> Each day shows its billable hours by client.</p></div></div></div><div class="wrap pt-12 pb-16 md:pb-24"><p class="mb-3 text-sm text-muted sm:hidden">Swipe to see the whole week, or tap to open it.</p><div class="-mx-4 overflow-x-auto px-4 pb-6 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0"><figure class="win mx-auto min-w-[860px] sm:min-w-0" style="width:min(1266px,100%)"><div class="win-bar" aria-hidden="true"><span class="win-icon" style="background-image:url(/img/heckle-icon.png)"></span><span>Heckle week</span><span class="win-controls"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"></path></svg></span><span><svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"></rect></svg></span><span><svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"></path></svg></span></span></div><button type="button" class="zoomable" data-zoom aria-label="Open the screenshot full size"><img class="shot" src="/img/week-timeline.png" alt="The week timeline with answers from the popup and meetings from the calendar laid out across the days, unlogged gaps marked with a dashed outline, and billable hours per client under each day." width="1264" height="821" loading="lazy" decoding="async"></button></figure></div></div></section><section class="border-t border-line"><div class="wrap grid grid-cols-1 items-center gap-12 py-16 md:py-24 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-20"><div class="order-2 flex justify-center lg:order-1"><figure class="win" style="width:min(626px,100%)"><div class="win-bar" aria-hidden="true"><span class="win-icon" style="background-image:url(/img/heckle-icon.png)"></span><span>Heckle clock out</span><span class="win-controls"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"></path></svg></span><span><svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"></rect></svg></span><span><svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"></path></svg></span></span></div><button type="button" class="zoomable" data-zoom aria-label="Open the screenshot full size"><img class="shot" src="/img/clock-out-review.png" alt="The clock-out review listing the day's entries with hours per project and a button to send them to your billing system." width="624" height="641" loading="lazy" decoding="async"></button></figure></div><div class="order-1 max-w-lg lg:order-2"><p class="kicker">Clock out</p><h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">One screen for the day, before anything is sent.</h2><p class="mt-5 text-lg text-muted leading-relaxed">When you clock out, Heckle lists the day by project. Fix anything that is off, then send it to your billing system.</p><dl class="mt-8 divide-y divide-line border-y border-line"><div class="py-4"><dt class="font-semibold text-heading">Your time and billing system</dt><dd class="mt-1 text-muted">Entries go to your projects and tasks when you send them, and not before. Works with Harvest today; more systems are planned.</dd></div><div class="py-4"><dt class="font-semibold text-heading">Excel and CSV export</dt><dd class="mt-1 text-muted">Your time is saved in plain files. Open them in Excel, or export a sheet.</dd></div></dl></div></div></section><section class="bg-[#0f1411] text-[#dfe6e0] dark:bg-surface dark:border-y dark:border-line"><div class="wrap grid grid-cols-1 gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"><div><p class="kicker !text-[#5fd187]">Privacy</p><h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl !text-white">What it never does.</h2><p class="mt-4 text-[#a9b4ac]">Heckle asks you. It does not watch you.<a class="ml-1 text-white underline decoration-[#5fd187] decoration-2 hover:decoration-white" href="/privacy.html">Read the privacy page</a></p></div><ul class="grid grid-cols-1 gap-x-10 sm:grid-cols-2"><li class="flex gap-3 border-t border-white/10 py-4 text-lg"><svg class="mt-1.5 h-4 w-4 flex-none text-[#5fd187]" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>It never captures your screen.</span></li><li class="flex gap-3 border-t border-white/10 py-4 text-lg"><svg class="mt-1.5 h-4 w-4 flex-none text-[#5fd187]" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>It never records keystrokes.</span></li><li class="flex gap-3 border-t border-white/10 py-4 text-lg"><svg class="mt-1.5 h-4 w-4 flex-none text-[#5fd187]" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>It never tracks which apps or websites you use.</span></li><li class="flex gap-3 border-t border-white/10 py-4 text-lg"><svg class="mt-1.5 h-4 w-4 flex-none text-[#5fd187]" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>Your timecards stay on your PC.</span></li></ul></div></section><section><div class="wrap py-20 text-center md:py-28"><img src="/img/heckle-icon.png" alt="Heckle icon" width="56" height="56" class="mx-auto h-14 w-14"><h2 class="mt-6 text-3xl font-semibold tracking-tight sm:text-[2.6rem]">Try it on your next work day.</h2><p class="mt-4 text-lg text-muted">Free during the beta. Every user needs a key, and the 14-day trial key is free. Windows 10 and 11.</p><div class="mt-8 flex justify-center"><a class="btn-primary px-6 py-3 text-base" href="/download.html">Get the free trial key</a></div></div></section></main><footer class="border-t border-line mt-auto"><div class="wrap py-10 md:py-12"><div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between"><div class="max-w-xs"><a class="inline-flex items-center gap-2" href="/index.html"><img src="/img/heckle-icon.png" alt="Heckle" width="22" height="22" class="h-[22px] w-[22px]"><span aria-hidden="true" class="font-heading text-lg font-semibold tracking-tight text-heading">Heckle</span></a><p class="mt-2 text-sm text-muted">A time tracker for Windows that asks, so you do not have to remember.</p></div><nav aria-label="Footer"><ul class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3"><li><a class="text-muted hover:text-heading" href="/download.html">Download</a></li><li><a class="text-muted hover:text-heading" href="/pricing.html">Pricing</a></li><li><a class="text-muted hover:text-heading" href="/help.html">Help</a></li><li><a class="text-muted hover:text-heading" href="/privacy.html">Privacy</a></li><li><a class="text-muted hover:text-heading" href="/terms.html">Terms</a></li><li><a class="text-muted hover:text-heading" href="/release-notes.html">Release notes</a></li></ul></nav></div><div class="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"><p>&copy; 2026 Talen Honeck</p><a class="hover:text-heading break-all" href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a></div></div></footer><dialog class="zoom" aria-label="Screenshot, full size"><button type="button" class="btn zoom-close" data-zoom-close aria-label="Close"><svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="tabler:x"><symbol id="ai:tabler:x"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol><use href="#ai:tabler:x"></use></svg></button><div class="zoom-inner" data-zoom-close></div></dialog><script type="module">var e=document.querySelector(`dialog.zoom`),t=document.createElement(`img`);e?.querySelector(`.zoom-inner`)?.appendChild(t),document.addEventListener(`click`,n=>{let r=n.target,i=r.closest(`[data-zoom]`);if(i&&e&&t){let n=i.querySelector(`img`);if(!n)return;t.src=n.currentSrc||n.src,t.alt=n.alt,t.width=n.naturalWidth||Number(n.getAttribute(`width`)),t.height=n.naturalHeight||Number(n.getAttribute(`height`)),e.showModal();return}e?.open&&r.closest(`[data-zoom-close]`)&&e.close()});</script></body></html>

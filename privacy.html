@@ -1,108 +1,74 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heckle privacy</title>
-<meta name="description" content="Every network connection Heckle makes, what it sends, when, and how to turn it off.">
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/heckle-icon.png" alt="Heckle icon" width="32" height="32"><span>Heckle</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="index.html#features">Features</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="help.html">Help</a>
-      <a class="btn" href="download.html">Download</a>
-    </nav>
-  </div>
-</header>
-<main>
-<section>
-  <div class="wrap prose">
-    <h1>Privacy</h1>
-    <p>Heckle never sends your time entries, notes or clients anywhere except to Harvest, and only when you ask it to. It has no analytics, no crash reports and no account of its own. Your timecards stay on your PC.</p>
-    <p>This is every way Heckle can reach the internet. If a connection is not on this list, Heckle does not make it.</p>
-  </div>
-</section>
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light dark"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><style>
+  :root {
+    --aw-font-sans: 'Geist Variable';
+    --aw-font-serif: 'Geist Variable';
+    --aw-font-heading: 'Bricolage Grotesque Variable';
 
-<section>
-  <div class="wrap">
-    <h2>Every connection</h2>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th>Connection</th><th>What is sent</th><th>When</th><th>How to turn it off</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Connection"><strong>Your calendar link.</strong> Heckle reads your calendar so it can suggest what you worked on. It goes to the link you pasted. The link must be https. If the calendar server sends Heckle to another https address, Heckle follows it, up to 5 times.</td>
-            <td data-label="What is sent">A plain request for the calendar file, with the name "Heckle time tracker". No account, no key, nothing about your time.</td>
-            <td data-label="When">When you add a link, when you clock in, about twice an hour while you are clocked in, and a few minutes before the reminder. Only while you have a link.</td>
-            <td data-label="How to turn it off">Remove the calendar link in Heckle's calendar list. With no links, nothing is sent.</td>
-          </tr>
-          <tr>
-            <td data-label="Connection"><strong>Harvest</strong> (api.harvestapp.com). Heckle sends your time to Harvest and reads your Harvest projects and tasks.</td>
-            <td data-label="What is sent">Your Harvest account id and token, so Harvest knows it is you. When you send time, the entries you chose: project, task, date, hours and notes. When you edit or delete a sent entry, that change.</td>
-            <td data-label="When">Only when you set up Harvest, or when you ask Heckle to load projects, review, send, change or delete.</td>
-            <td data-label="How to turn it off">Do not set up Harvest. Without an account id and token, Heckle sends nothing to Harvest.</td>
-          </tr>
-          <tr>
-            <td data-label="Connection"><strong>License check</strong> with Polar (api.polar.sh), the company that handles payment.</td>
-            <td data-label="What is sent">The paid license key, this PC's name as a label, Heckle's organization id, and the activation id when checking or releasing this PC. Nothing about your time or your files.</td>
-            <td data-label="When">Only for a paid key: when you enter it, when you remove it, and at most once a day while it is in use. The free trial and free keys are checked on your PC and never contact anyone.</td>
-            <td data-label="How to turn it off">Do not enter a paid key. Removing the key in the License window releases this PC and stops the checks.</td>
-          </tr>
-          <tr>
-            <td data-label="Connection"><strong>Update check</strong> with GitHub (api.github.com for the list of releases, objects.githubusercontent.com for the download), on Heckle's public releases page.</td>
-            <td data-label="What is sent">A request for the list of releases. If there is a newer version, a download. Heckle sends no personal information and no list of what you use.</td>
-            <td data-label="When">About two minutes after Heckle starts, then once a day. Only in an installed copy of Heckle. A copy run from a folder never checks.</td>
-            <td data-label="How to turn it off">You can choose Later or Skip on an offer. There is no setting to stop the check itself yet.</td>
-          </tr>
-          <tr>
-            <td data-label="Connection"><strong>Pages in your own browser</strong>, such as the Harvest token page, the Outlook calendar sharing page, or the Buy a license page.</td>
-            <td data-label="What is sent">Nothing from Heckle. Your browser makes the request, the same as if you had typed the address.</td>
-            <td data-label="When">Only when you click a link or button that says it opens a page.</td>
-            <td data-label="How to turn it off">Do not click those links.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+    /* Green from the Heckle icon (#1E9E4A). The darker one is for text and buttons, for contrast. */
+    --aw-color-primary: #17803d;
+    --aw-color-secondary: #126a32;
+    --aw-color-accent: #1e9e4a;
+    --aw-color-link: #17803d;
 
-<section>
-  <div class="wrap prose">
-    <h2>Where your files are kept</h2>
-    <p>Your timecards, notes, settings and the trial start date are stored on your PC only, in <code>%LocalAppData%\Heckle</code>. Heckle itself is installed in <code>%LocalAppData%\HeckleApp</code>. Exporting opens a folder in File Explorer. That does not use the network.</p>
-    <h2>What uninstall keeps</h2>
-    <p>Uninstalling Heckle removes the app and keeps your data folder, <code>%LocalAppData%\Heckle</code>. Delete that folder yourself if you want your timecards gone.</p>
-    <h2>How your Harvest token is stored</h2>
-    <p>Heckle keeps the token on your PC. Windows encrypts it for your account only.</p>
-    <h2>What Heckle does not do</h2>
-    <ul>
-      <li>No analytics.</li>
-      <li>No crash reports sent anywhere.</li>
-      <li>No account.</li>
-      <li>No screen capture, no keystroke recording, no tracking of apps or websites.</li>
-    </ul>
-  </div>
-</section>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <ul>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="terms.html">Terms</a></li>
-      <li><a href="release-notes.html">Release notes</a></li>
-      <li><a href="help.html">Help</a></li>
-      <li><a href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a></li>
-    </ul>
-    <p>&copy; 2026 Talen Honeck</p>
-  </div>
-</footer>
-</body>
-</html>
+    --aw-color-text-heading: #0f1411;
+    --aw-color-text-default: #1d2420;
+    --aw-color-text-muted: #59625c;
+    --aw-color-bg-page: #fafaf8;
+    --aw-color-bg-page-dark: #0d110e;
+
+    --h-surface: #ffffff;
+    --h-sunken: #f1f3f0;
+    --h-line: #e3e6e2;
+    --h-line-strong: #cfd4cf;
+    --h-accent-soft: #e8f5ec;
+    --h-btn-text: #ffffff;
+    --h-frame: #f3f3f3;
+    --h-frame-bar: #ebebeb;
+    --h-shadow: 0 1px 2px rgb(16 24 20 / 6%), 0 12px 32px -8px rgb(16 24 20 / 16%), 0 40px 80px -24px rgb(16 24 20 / 18%);
+
+    ::selection {
+      background-color: #cdebd7;
+    }
+  }
+
+  .dark {
+    --aw-color-primary: #4cc977;
+    --aw-color-secondary: #6bd590;
+    --aw-color-accent: #3fbf6a;
+    --aw-color-link: #5fd187;
+
+    --aw-color-text-heading: #f1f4f1;
+    --aw-color-text-default: #dde3de;
+    --aw-color-text-muted: #9aa49d;
+    --aw-color-bg-page: #0d110e;
+
+    --h-surface: #141915;
+    --h-sunken: #111612;
+    --h-line: #232a25;
+    --h-line-strong: #333c35;
+    --h-accent-soft: #15281b;
+    --h-btn-text: #06200f;
+    --h-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 16px 40px -8px rgb(0 0 0 / 55%), 0 40px 80px -24px rgb(0 0 0 / 50%);
+
+    ::selection {
+      background-color: #1f5133;
+      color: #ffffff;
+    }
+  }
+</style><script>(function(){const defaultTheme = "system";
+
+  // Applies the color theme before first paint. The reader's choice, if any,
+  // is kept in localStorage on their own machine. No cookies.
+  (function () {
+    var saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (e) {}
+    var theme;
+    if (defaultTheme && defaultTheme.endsWith(':only')) theme = defaultTheme.replace(':only', '');
+    else if (saved === 'dark' || saved === 'light') theme = saved;
+    else if (defaultTheme !== 'system') theme = defaultTheme;
+    else theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.classList[theme === 'dark' ? 'add' : 'remove']('dark');
+  })();
+})();</script><title>Heckle privacy</title><meta name="description" content="Every network connection Heckle makes, what it sends, when, and how to turn it off."><meta name="robots" content="index,follow"><meta property="og:title" content="Heckle privacy"><meta property="og:description" content="Every network connection Heckle makes, what it sends, when, and how to turn it off."><meta property="og:type" content="website"><meta property="og:url" content="https://heckle.onrender.com/privacy.html"><link rel="stylesheet" href="/_astro/PageLayout.CeAON7R5.css"></head><body class="antialiased text-default bg-page min-h-screen flex flex-col font-sans"><script type="module">var e=class extends HTMLElement{connectedCallback(){this.querySelector(`[data-aw-toggle-color-scheme]`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,e?`dark`:`light`)}catch{}})}};customElements.get(`aw-theme-toggle`)||customElements.define(`aw-theme-toggle`,e);</script><aw-header data-astro-cid-nswrv7r3="true"><header class="sticky top-0 z-40 flex-none w-full" data-aw-sticky-header="true" id="header" data-astro-cid-nswrv7r3><div class="relative wrap py-3 lg:flex lg:items-center lg:justify-between" data-astro-cid-nswrv7r3><div class="flex items-center justify-between" data-astro-cid-nswrv7r3><a class="flex items-center" href="/index.html" aria-label="Heckle home" data-astro-cid-nswrv7r3><span class="flex items-center gap-2.5"><img src="/img/heckle-icon.png" alt="Heckle" width="30" height="30" class="h-[30px] w-[30px]"><span aria-hidden="true" class="font-heading text-[1.3rem] font-semibold tracking-tight text-heading">Heckle</span></span></a><div class="flex items-center lg:hidden" data-astro-cid-nswrv7r3><aw-theme-toggle data-astro-cid-4vhgjfnb="true"><button type="button" class="text-muted hover:text-heading hover:bg-sunken rounded-lg p-2 inline-flex items-center cursor-pointer" aria-label="Switch between dark and light mode" title="Switch between dark and light mode" data-aw-toggle-color-scheme data-astro-cid-4vhgjfnb><span class="relative block w-5 h-5" data-astro-cid-4vhgjfnb><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:-rotate-90 [html.dark_&amp;]:scale-0 [html.dark_&amp;]:opacity-0" data-astro-cid-4vhgjfnb="true" data-icon="tabler:moon"><symbol id="ai:tabler:moon"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></symbol><use href="#ai:tabler:moon"></use></svg><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full rotate-90 scale-0 opacity-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:rotate-0 [html.dark_&amp;]:scale-100 [html.dark_&amp;]:opacity-100" data-astro-cid-4vhgjfnb="true" data-icon="tabler:sun"><symbol id="ai:tabler:sun"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></symbol><use href="#ai:tabler:sun"></use></svg></span></button></aw-theme-toggle><button type="button" class="flex flex-col h-12 w-12 rounded justify-center items-center cursor-pointer group" aria-label="Toggle Menu" aria-expanded="false" data-aw-toggle-menu><span class="sr-only">Toggle Menu</span><span aria-hidden="true" class="h-0.5 w-6 my-1 rounded-full bg-black dark:bg-white transition ease transform duration-200 opacity-80 group-[.expanded]:rotate-45 group-[.expanded]:translate-y-2.5"></span><span aria-hidden="true" class="h-0.5 w-6 my-1 rounded-full bg-black dark:bg-white transition ease transform duration-200 opacity-80 group-[.expanded]:opacity-0"></span><span aria-hidden="true" class="h-0.5 w-6 my-1 rounded-full bg-black dark:bg-white transition ease transform duration-200 opacity-80 group-[.expanded]:-rotate-45 group-[.expanded]:-translate-y-2.5"></span></button></div></div><nav class="hidden lg:flex items-center w-full lg:w-auto overflow-y-auto lg:overflow-visible" aria-label="Main" data-astro-cid-nswrv7r3><ul class="flex flex-col lg:flex-row w-full lg:w-auto text-xl lg:text-[0.95rem] font-medium" data-astro-cid-nswrv7r3><li data-astro-cid-nswrv7r3><a class="text-muted hover:text-heading px-3 py-3 lg:py-2 flex items-center whitespace-nowrap" href="/index.html#how" data-astro-cid-nswrv7r3>How it works</a></li><li data-astro-cid-nswrv7r3><a class="text-muted hover:text-heading px-3 py-3 lg:py-2 flex items-center whitespace-nowrap" href="/pricing.html" data-astro-cid-nswrv7r3>Pricing</a></li><li data-astro-cid-nswrv7r3><a class="text-muted hover:text-heading px-3 py-3 lg:py-2 flex items-center whitespace-nowrap" href="/help.html" data-astro-cid-nswrv7r3>Help</a></li></ul><div class="hidden lg:flex items-center gap-1 ml-3" data-astro-cid-nswrv7r3><aw-theme-toggle data-astro-cid-4vhgjfnb="true"><button type="button" class="text-muted hover:text-heading hover:bg-sunken rounded-lg p-2 inline-flex items-center cursor-pointer" aria-label="Switch between dark and light mode" title="Switch between dark and light mode" data-aw-toggle-color-scheme data-astro-cid-4vhgjfnb><span class="relative block w-5 h-5" data-astro-cid-4vhgjfnb><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:-rotate-90 [html.dark_&amp;]:scale-0 [html.dark_&amp;]:opacity-0" data-astro-cid-4vhgjfnb="true" data-icon="tabler:moon"><use href="#ai:tabler:moon"></use></svg><svg width="1em" height="1em" viewBox="0 0 24 24" class="absolute inset-0 h-full w-full rotate-90 scale-0 opacity-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none [html.dark_&amp;]:rotate-0 [html.dark_&amp;]:scale-100 [html.dark_&amp;]:opacity-100" data-astro-cid-4vhgjfnb="true" data-icon="tabler:sun"><use href="#ai:tabler:sun"></use></svg></span></button></aw-theme-toggle><a class="btn-primary ml-2 py-2 px-4 text-sm" href="/download.html" data-astro-cid-nswrv7r3="true">Download</a></div></nav><div class="hidden fixed lg:!hidden left-0 right-0 bottom-0 p-4 bg-page border-t border-line" data-aw-mobile-actions data-astro-cid-nswrv7r3><a class="btn-primary w-full py-3" href="/download.html" data-astro-cid-nswrv7r3="true">Download</a></div></div></header></aw-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`#header`),t=this.querySelector(`[data-aw-toggle-menu]`),n=this.querySelector(`#header nav`),r=this.querySelector(`[data-aw-mobile-actions]`),i=i=>{t?.classList.toggle(`expanded`,i),t?.setAttribute(`aria-expanded`,String(i)),document.body.classList.toggle(`overflow-hidden`,i),e?.classList.toggle(`h-screen`,i),e?.classList.toggle(`expanded`,i),e?.classList.toggle(`bg-page`,i),n?.classList.toggle(`hidden`,!i),r?.classList.toggle(`hidden`,!i)};if(t?.addEventListener(`click`,()=>i(!t.classList.contains(`expanded`))),n?.addEventListener(`click`,e=>{e.target.closest(`a`)&&i(!1)}),window.matchMedia(`(min-width: 1024px)`).addEventListener(`change`,()=>i(!1)),e?.hasAttribute(`data-aw-sticky-header`)){let t=()=>e.classList.toggle(`scroll`,window.scrollY>8);t(),document.addEventListener(`scroll`,t,{passive:!0})}}};customElements.get(`aw-header`)||customElements.define(`aw-header`,e);</script><main class="flex-1"><section class="border-b border-line"><div class="wrap pt-12 pb-10 md:pt-16 md:pb-12"><h1 class="text-[2.4rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3rem]">Privacy</h1><p class="mt-4 max-w-2xl text-lg text-muted leading-relaxed">Heckle never sends your time entries, notes or clients anywhere except to your billing system (Harvest today), and only when you ask it to. It has no analytics and no crash reports. Your timecards stay on your PC.</p></div></section><div class="wrap py-10 md:py-14"><article class="prose-h"><div class="max-w-[44rem]"><p>This is every way Heckle can reach the internet. If a connection is not on this list, Heckle does not make it.</p></div><h2 id="connections">Every connection</h2><div class="not-prose mt-6 divide-y divide-line border-y border-line" style="margin-top:1.5rem"><div class="grid grid-cols-1 gap-x-10 gap-y-4 py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"><div><h3 class="!mt-0 text-xl font-semibold tracking-tight">Your calendar link</h3></div><div><p class="text-default">Heckle reads your calendar so it can suggest what you worked on. It goes to the link you pasted. The link must be https. If the calendar server sends Heckle to another https address, Heckle follows it, up to 5 times.</p><dl class="mt-5 grid gap-x-8 gap-y-5 text-[0.98rem] md:grid-cols-3"><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">What is sent</dt><dd class="mt-1.5">A plain request for the calendar file, with the name &quot;Heckle time tracker&quot;. No sign-in details, no key, nothing about your time.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">When</dt><dd class="mt-1.5">When you add a link, when you clock in, about twice an hour while you are clocked in, and a few minutes before the reminder. Only while you have a link.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How to turn it off</dt><dd class="mt-1.5">Remove the calendar link in Heckle&#39;s calendar list. With no links, nothing is sent.</dd></div></dl></div></div><div class="grid grid-cols-1 gap-x-10 gap-y-4 py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"><div><h3 class="!mt-0 text-xl font-semibold tracking-tight">Harvest</h3><p class="mt-1 text-sm text-muted break-words">api.harvestapp.com</p></div><div><p class="text-default">Heckle sends your time to Harvest and reads your Harvest projects and tasks.</p><dl class="mt-5 grid gap-x-8 gap-y-5 text-[0.98rem] md:grid-cols-3"><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">What is sent</dt><dd class="mt-1.5">Your Harvest account id and token, so Harvest knows it is you. When you send time, the entries you chose: project, task, date, hours and notes. When you edit or delete a sent entry, that change.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">When</dt><dd class="mt-1.5">Only when you set up Harvest, or when you ask Heckle to load projects, review, send, change or delete.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How to turn it off</dt><dd class="mt-1.5">Do not set up Harvest. Without an account id and token, Heckle sends nothing to Harvest.</dd></div></dl></div></div><div class="grid grid-cols-1 gap-x-10 gap-y-4 py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"><div><h3 class="!mt-0 text-xl font-semibold tracking-tight">License check</h3><p class="mt-1 text-sm text-muted break-words">api.polar.sh</p></div><div><p class="text-default">With Polar, our license and payment provider.</p><dl class="mt-5 grid gap-x-8 gap-y-5 text-[0.98rem] md:grid-cols-3"><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">What is sent</dt><dd class="mt-1.5">The trial or paid license key, this PC&#39;s name as a label, Heckle&#39;s organization id, and the activation id when checking or releasing this PC. Nothing about your time or your files.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">When</dt><dd class="mt-1.5">For a trial or paid key: when you enter it, when you remove it, and about once a day while it is in use. Free keys that start with HECKLE-COMP- are checked on your PC and never contact anyone.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How to turn it off</dt><dd class="mt-1.5">Use a free key instead. Removing the key in the License window releases this PC and stops the checks.</dd></div></dl></div></div><div class="grid grid-cols-1 gap-x-10 gap-y-4 py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"><div><h3 class="!mt-0 text-xl font-semibold tracking-tight">Update check</h3><p class="mt-1 text-sm text-muted break-words">api.github.com, objects.githubusercontent.com</p></div><div><p class="text-default">With GitHub, on Heckle&#39;s public releases page: api.github.com for the list of releases, objects.githubusercontent.com for the download.</p><dl class="mt-5 grid gap-x-8 gap-y-5 text-[0.98rem] md:grid-cols-3"><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">What is sent</dt><dd class="mt-1.5">A request for the list of releases. If there is a newer version, a download. Heckle sends no personal information and no list of what you use.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">When</dt><dd class="mt-1.5">About two minutes after Heckle starts, then once a day. Only in an installed copy of Heckle. A copy run from a folder never checks.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How to turn it off</dt><dd class="mt-1.5">You can choose Later or Skip on an offer. There is no setting to stop the check itself yet.</dd></div></dl></div></div><div class="grid grid-cols-1 gap-x-10 gap-y-4 py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"><div><h3 class="!mt-0 text-xl font-semibold tracking-tight">Pages in your own browser</h3></div><div><p class="text-default">Such as the Harvest token page, the Outlook calendar sharing page, or the Buy a license page.</p><dl class="mt-5 grid gap-x-8 gap-y-5 text-[0.98rem] md:grid-cols-3"><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">What is sent</dt><dd class="mt-1.5">Nothing from Heckle. Your browser makes the request, the same as if you had typed the address.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">When</dt><dd class="mt-1.5">Only when you click a link or button that says it opens a page.</dd></div><div><dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How to turn it off</dt><dd class="mt-1.5">Do not click those links.</dd></div></dl></div></div></div><div class="max-w-[44rem]"><h2 id="signup">Signing up for a trial key</h2><p>You sign up in your browser, on a page run by Polar, our license and payment provider. Polar receives your email address and uses it to send you the key. Heckle never sends your email address. It sends only the key, this PC's name and the ids listed above. The box "Email me Heckle news and updates" is unticked unless you tick it. Trial keys are checked online with Polar about once a day.</p><h2 id="files">Where your files are kept</h2><p>Your timecards, notes and settings are stored on your PC only, in <code>%LocalAppData%\Heckle</code>. Heckle itself is installed in <code>%LocalAppData%\HeckleApp</code>. Exporting opens a folder in File Explorer. That does not use the network.</p><h2 id="uninstall">What uninstall keeps</h2><p>Uninstalling Heckle removes the app and keeps your data folder, <code>%LocalAppData%\Heckle</code>. Delete that folder yourself if you want your timecards gone.</p><h2 id="token">How your Harvest token is stored</h2><p>Heckle keeps the token on your PC. Windows encrypts it for your account only.</p><h2 id="never">What Heckle does not do</h2><ul><li>No analytics.</li><li>No crash reports sent anywhere.</li><li>No screen capture, no keystroke recording, no tracking of apps or websites.</li></ul></div></article></div></main><footer class="border-t border-line mt-auto"><div class="wrap py-10 md:py-12"><div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between"><div class="max-w-xs"><a class="inline-flex items-center gap-2" href="/index.html"><img src="/img/heckle-icon.png" alt="Heckle" width="22" height="22" class="h-[22px] w-[22px]"><span aria-hidden="true" class="font-heading text-lg font-semibold tracking-tight text-heading">Heckle</span></a><p class="mt-2 text-sm text-muted">A time tracker for Windows that asks, so you do not have to remember.</p></div><nav aria-label="Footer"><ul class="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3"><li><a class="text-muted hover:text-heading" href="/download.html">Download</a></li><li><a class="text-muted hover:text-heading" href="/pricing.html">Pricing</a></li><li><a class="text-muted hover:text-heading" href="/help.html">Help</a></li><li><a class="text-muted hover:text-heading" href="/privacy.html">Privacy</a></li><li><a class="text-muted hover:text-heading" href="/terms.html">Terms</a></li><li><a class="text-muted hover:text-heading" href="/release-notes.html">Release notes</a></li></ul></nav></div><div class="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"><p>&copy; 2026 Talen Honeck</p><a class="hover:text-heading break-all" href="mailto:heckleapp.support@gmail.com">heckleapp.support@gmail.com</a></div></div></footer><dialog class="zoom" aria-label="Screenshot, full size"><button type="button" class="btn zoom-close" data-zoom-close aria-label="Close"><svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="tabler:x"><symbol id="ai:tabler:x"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol><use href="#ai:tabler:x"></use></svg></button><div class="zoom-inner" data-zoom-close></div></dialog><script type="module">var e=document.querySelector(`dialog.zoom`),t=document.createElement(`img`);e?.querySelector(`.zoom-inner`)?.appendChild(t),document.addEventListener(`click`,n=>{let r=n.target,i=r.closest(`[data-zoom]`);if(i&&e&&t){let n=i.querySelector(`img`);if(!n)return;t.src=n.currentSrc||n.src,t.alt=n.alt,t.width=n.naturalWidth||Number(n.getAttribute(`width`)),t.height=n.naturalHeight||Number(n.getAttribute(`height`)),e.showModal();return}e?.open&&r.closest(`[data-zoom-close]`)&&e.close()});</script></body></html>
